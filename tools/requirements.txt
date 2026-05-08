@@ -1,0 +1,10 @@
+# legal-agent-pack tools — runtime dependencies
+# Python >= 3.11
+
+# YAML parsing для manifest, whitelist, frontmatter
+pyyaml>=6.0
+
+# Опциональные (для install.py + core/scripts/) — устанавливаются на этапе
+# реальной работы со скриптами генерации DOCX:
+# python-docx>=1.1.0
+# pypdf>=4.0.0

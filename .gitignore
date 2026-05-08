@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Pack-specific: артефакты install / runtime
+/output/
+/tmp/
+*.log
+.docops/
+
+# Backups (создаются ai-bootstrap-style скриптами)
+*.bak
+*.bak.*
+
+# Build outputs
+*.docx
+!core/identity/*.template.md
+!profiles/_PROFILE.template/**/*.template.md
+*.pdf
+
+# Locally generated workspaces (если кто-то делает install в корень pack)
+my_lawyer/
+test_workspace/
+test-*/
+
+# Confidentiality-sweep findings cache
+.sweep-cache/

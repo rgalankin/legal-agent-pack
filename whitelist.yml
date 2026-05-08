@@ -1,0 +1,127 @@
+# whitelist.yml — confidentiality-sweep allow-list (legal-agent-pack)
+#
+# id: 20260502200000-01
+# title: Whitelist для confidentiality-sweep
+# type: spec
+# status: active
+# tags: [docops/security, legal-product/agent-pack, project/legal-agent-pack]
+# source: backend-developer
+# ai_weight: high
+# created: 2026-05-02
+# updated: 2026-05-02
+# version: 1.0
+#
+# YAML frontmatter (---/---) ЗАПРЕЩЁН для этого файла:
+# yaml.safe_load() не принимает multi-document streams.
+# DocOps-метаданные хранятся в комментариях выше.
+#
+# CEO-decision (2026-05-01): whitelist живёт в КОРНЕ pack, версионируется
+# через git tags вместе с manifest.json. confidentiality-sweep.py читает
+# 5 списков (allowed_*) и применяет к 8 категориям паттернов.
+
+# ---------------------------------------------------------------------------
+# 1. Разрешённые домены (для email-проверки и URL-цитат в документации)
+# ---------------------------------------------------------------------------
+allowed_domains:
+  # Государственные правовые порталы РФ
+  - consultant.ru
+  - garant.ru
+  - sudact.ru
+  - pravo.gov.ru
+  - gosuslugi.ru
+
+  # Судебная система
+  - kad.arbitr.ru
+  - my.arbitr.ru
+  - mos-gorsud.ru
+  - sudrf.ru
+  - ej.sudrf.ru
+
+  # Почта России
+  - pochta.ru
+  - zakaznoe.pochta.ru
+
+  # Документация / placeholder-демонстрации
+  - example.com
+  - example.org
+  - example.ru
+  - lawfirm.example.com
+
+# ---------------------------------------------------------------------------
+# 2. Разрешённые имена (исторические лица, авторы публикаций, демо-имена)
+# ---------------------------------------------------------------------------
+allowed_names:
+  # Демо в документации (типовые тестовые ФИО)
+  - "Иван Иванов"
+  - "Иван Иванович Иванов"
+  - "Иван Петров"
+  - "Иванов Сергей Петрович"
+  - "Иванов Иван Иванович"
+  - "Иванова Анна Петровна"
+  - "Сергей Сидоров"
+  - "Сергей Петрович Сидоров"
+  - "Петрова Мария Сергеевна"
+  - "Мария Сергеевна"
+  - "Test Lawyer"
+  # Госорганы и должностные обозначения, ловятся как «ФИО»
+  - "Минфин"
+  - "Разъяснения Минфина"
+  - "По Обзору"
+  - "Обзору судебной"
+  # Канонический пример агента-донора (роль family_lawyer в pack)
+  - "Виктор Савельев"
+
+# ---------------------------------------------------------------------------
+# 3. Placeholders (всегда разрешены в template-файлах)
+# ---------------------------------------------------------------------------
+allowed_placeholders:
+  # Required (9)
+  - LAWYER_FULL_NAME
+  - LAWYER_TITLE
+  - AGENT_ID
+  - PROFILE
+  - PRIMARY_CODE
+  - CLIENT_NAME
+  - CLIENT_EMAIL
+  - WORKSPACE_PATH
+  - COURT_PORTAL_URL
+  # Optional (10)
+  - LAWYER_BACKGROUND
+  - LAWYER_VOICE
+  - LAWYER_EMAIL
+  - CLIENT_LANG
+  - CLIENT_PHONE
+  - CLIENT_TG
+  - GDRIVE_BASE_PATH
+  - COURT_REGISTRY_URL
+  - KB_DOMAIN
+  - CREATED_DATE
+
+# ---------------------------------------------------------------------------
+# 4. Разрешённые email-адреса (точные совпадения)
+# ---------------------------------------------------------------------------
+allowed_emails: []
+
+# ---------------------------------------------------------------------------
+# 5. Маркеры документации («пример», «например») — regex
+# ---------------------------------------------------------------------------
+documentation_examples:
+  - "(?i)\\bпример\\b"
+  - "(?i)\\bнапример\\b"
+  - "(?i)\\bдемо\\b"
+  - "(?i)\\bобразец\\b"
+  - "(?i)\\bTODO\\b"
+  - "(?i)\\bplaceholder\\b"
+
+# ---------------------------------------------------------------------------
+# 6. Описание deny-patterns (реальные regex живут в confidentiality-sweep.py)
+# ---------------------------------------------------------------------------
+deny_pattern_descriptions:
+  email: "Email-адреса (любой)"
+  phone_ru: "Российские мобильные/городские номера (+7 / 8)"
+  inn: "ИНН (10 или 12 цифр)"
+  snils: "СНИЛС (формат 123-456-789 01)"
+  case_number: "Номер дела NN-NN/YYYY"
+  cadastral: "Кадастровый номер NN:NN:NNNNNN:NN"
+  cyrillic_fio: "Кириллические тройки (вероятное ФИО, 2-3 слова с заглавных)"
+  street_address: "Адреса (улица + номер дома)"

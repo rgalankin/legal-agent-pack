@@ -1,0 +1,168 @@
+{
+  "name": "legal-agent-pack",
+  "version": "0.1.0-draft",
+  "version_status": "draft",
+  "license": "MIT",
+  "homepage": "https://github.com/<org>/legal-agent-pack",
+  "description": "Universal AI lawyer pack: identity templates, 14 skills, 3 DOCX scripts, family-law reference profile",
+  "min_python_version": "3.11",
+  "components": {
+    "core": {
+      "identity": {
+        "files": [
+          "AGENTS.template.md",
+          "CLAUDE.template.md",
+          "IDENTITY.template.md",
+          "SOUL.template.md",
+          "USER.template.md",
+          "TOOLS.template.md",
+          "INDEX.template.md",
+          "HEARTBEAT.md",
+          "config.template.yml",
+          "MEMORY.template.md"
+        ]
+      },
+      "skills": {
+        "_planned_count": 14,
+        "_planned_list": [
+          "draft-legal-document",
+          "complaint-anti-bouncing",
+          "gosuslugi-filing-rules",
+          "attachments-registry-check",
+          "parallel-channels-status-check",
+          "appeal-or-cassation-strategy",
+          "kb-search-first",
+          "session-closing-and-index-sync",
+          "analyze-case-status",
+          "court-hearing-prep",
+          "payment-deferral-strategy",
+          "enforcement-defense",
+          "voice-response",
+          "find-plan"
+        ],
+        "count": 0,
+        "list": []
+      },
+      "scripts": []
+    },
+    "profiles": {
+      "shipped": [
+        "family"
+      ],
+      "templates": [
+        "_PROFILE.template"
+      ],
+      "stubs": [
+        "arbitration"
+      ],
+      "reserved": [
+        "tax",
+        "labor",
+        "general-civil",
+        "criminal",
+        "administrative"
+      ],
+      "details": {
+        "_PROFILE.template": {
+          "purpose": "Шаблон для создания нового отраслевого профиля",
+          "files": [
+            "PROFILE.template.md",
+            "statutes-registry.template.md",
+            "README.template.md",
+            "domain-skills/_README.template.md"
+          ]
+        },
+        "family": {
+          "purpose": "Reference profile — семейное право РФ. Эталонный заполненный профиль (наполнит family_lawyer на Этапе IV/VI)",
+          "status": "in_progress",
+          "expected_files": [
+            "PROFILE.md",
+            "statutes-registry.md",
+            "domain-skills/alimony-reduction-strategy/SKILL.md",
+            "domain-skills/child-residence-claim/SKILL.md",
+            "domain-skills/marital-debt-division/SKILL.md"
+          ]
+        },
+        "arbitration": {
+          "purpose": "Stub-заглушка для коллеги-получателя pack. НЕ входит в v1.0 как готовый профиль — заполняется получателем через docs/extending-pack.md",
+          "status": "stub",
+          "files": [
+            "PROFILE.md"
+          ]
+        }
+      }
+    },
+    "tools": [],
+    "whitelist": "whitelist.yml",
+    "docs": [
+      "universal-vs-specific__20260501140000-01.md",
+      "customization-guide__20260501140000-02.md",
+      "extending-pack.md"
+    ]
+  },
+  "placeholders": {
+    "required": [
+      "LAWYER_FULL_NAME",
+      "LAWYER_TITLE",
+      "AGENT_ID",
+      "PROFILE",
+      "PRIMARY_CODE",
+      "CLIENT_NAME",
+      "CLIENT_EMAIL",
+      "WORKSPACE_PATH",
+      "COURT_PORTAL_URL"
+    ],
+    "optional": [
+      "LAWYER_BACKGROUND",
+      "LAWYER_VOICE",
+      "LAWYER_EMAIL",
+      "CLIENT_LANG",
+      "CLIENT_PHONE",
+      "CLIENT_TG",
+      "GDRIVE_BASE_PATH",
+      "COURT_REGISTRY_URL",
+      "KB_DOMAIN",
+      "CREATED_DATE",
+      "PRIMARY_STATUTES"
+    ]
+  },
+  "metadata": {
+    "created": "2026-05-01",
+    "updated": "2026-05-01",
+    "draft_lead": "agent-creator",
+    "scope_v1": [
+      "core",
+      "profiles/family",
+      "profiles/_PROFILE.template"
+    ],
+    "out_of_scope_v1": [
+      "profiles/arbitration",
+      "profiles/tax",
+      "profiles/labor"
+    ],
+    "current_stage": "V (Profile template & extending guide) — completed 2026-05-01 by agent-creator",
+    "stage_completed": [
+      "I",
+      "II",
+      "III",
+      "V"
+    ],
+    "stage_pending": [
+      "IV",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI"
+    ],
+    "ceo_decisions_2026_05_01": {
+      "Q1_profile_template": "INCLUDE — new Этап V completed (profiles/_PROFILE.template/ + docs/extending-pack.md)",
+      "Q2_whitelist_location": "ROOT of pack (legal-agent-pack/whitelist.yml)",
+      "Q3_memory_template": "INCLUDE empty MEMORY.template.md in core/identity/",
+      "Q4_acceptance_keeps_character": "MANUAL CEO checklist for v1.0 (SDD §10.3)",
+      "Q5_analyze_case_status_no_kb": "Parametrize via applies_to_environments",
+      "Q6_test_plan_owner": "agent-creator writes test-plan in Этап IX"
+    }
+  }
+}

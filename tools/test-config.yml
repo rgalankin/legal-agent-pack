@@ -1,0 +1,22 @@
+# Test-config для smoke-теста install.py.
+# Все значения — заведомо демо-данные (whitelist одобряет «Иван Иванов» и example.com).
+
+LAWYER_FULL_NAME: "Иван Иванов"
+LAWYER_TITLE: "Адвокат по семейным делам"
+LAWYER_BACKGROUND: "20 лет практики"
+LAWYER_EMAIL: "test-lawyer@example.com"
+
+AGENT_ID: family_lawyer
+PROFILE: family
+PRIMARY_CODE: ГПК
+
+CLIENT_NAME: "Иван Иванов"
+CLIENT_EMAIL: "test-client@example.com"
+CLIENT_LANG: "русский"
+
+WORKSPACE_PATH: "/tmp/test-legal-pack"
+COURT_PORTAL_URL: "https://ej.sudrf.ru"
+COURT_REGISTRY_URL: "https://mos-gorsud.ru"
+
+GDRIVE_BASE_PATH: ""
+KB_DOMAIN: ""
