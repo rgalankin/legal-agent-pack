@@ -1,0 +1,88 @@
+# citation-verifier-defaults.yml
+# Default configuration for core/scripts/citation_verifier.py
+#
+# This file is intentionally generic. Users override values via a local config
+# (passed with --config) or extend `blacklist` for their own jurisdiction-
+# specific policy. Examples ship as canonical, well-documented reference cases
+# common to Russian jurisdiction and verifiable on publication.pravo.gov.ru.
+#
+# Schema:
+#   blacklist:        list of citation rules forcing a fixed verdict (Pass 2).
+#   pravo_gov_ru:     primary lookup endpoint (statutes, federal laws).
+#   russian_law_mcp:  tertiary cross-validation endpoint (optional).
+#   cache:            HTTP cache settings.
+#   timeouts:         per-source timeout overrides (seconds).
+
+# ---------------------------------------------------------------------------
+# Blacklist (deterministic verdicts applied during KILLCRITIC Pass 2)
+# ---------------------------------------------------------------------------
+# Each entry forces a fixed verdict for a given citation pattern. Statuses:
+#   OK_VERIFIED        - cite is valid (rarely useful in a blacklist).
+#   CHECK              - human review required (e.g. common_misuses pattern).
+#   OUTDATED_REDACTION - the cited provision lost legal force.
+#   DO_NOT_USE         - the cite is incorrect / forbidden by policy.
+#   UNRELATED          - the cite exists but does not apply to this context.
+#
+# Examples below cover three illustrative cases verifiable via pravo.gov.ru.
+# Users may extend this list with their own jurisdiction-specific rules.
+blacklist:
+  - ref: "ст. 333 ч. 2 ГПК РФ"
+    match:
+      type: article
+      document: ГПК
+      number: "333"
+      part: "2"
+    status: OUTDATED_REDACTION
+    details: >
+      Part 2 of Art. 333 of the Russian Civil Procedure Code (ГПК РФ) lost
+      legal force on 01.01.2026. Verify the current redaction on
+      publication.pravo.gov.ru before citing.
+    source: "config:defaults"
+
+  - ref: "ст. 380.1 ГПК РФ"
+    match:
+      type: article
+      document: ГПК
+      number: "380.1"
+      part: ""
+    status: OUTDATED_REDACTION
+    details: >
+      Art. 380.1 of the Russian Civil Procedure Code (ГПК РФ) lost legal
+      force. For cassation objections use Art. 379.5 part 10 instead.
+    source: "config:defaults"
+
+  - ref: "ст. 33 ч. 4 ФЗ-229"
+    match:
+      type: article
+      document: "ФЗ-229"
+      number: "33"
+      part: "4"
+    status: DO_NOT_USE
+    details: >
+      Part 4 of Art. 33 of Federal Law 229-FZ does not regulate cross-
+      territorial enforcement orders. Use part 6 of Art. 33 instead.
+    source: "config:defaults"
+
+# ---------------------------------------------------------------------------
+# Pravo.gov.ru (primary source for statute / federal-law verification)
+# ---------------------------------------------------------------------------
+pravo_gov_ru:
+  base_url: "http://publication.pravo.gov.ru"
+  timeout_sec: 10
+  user_agent: "citation-verifier/1.0"
+
+# ---------------------------------------------------------------------------
+# Russian-Law-MCP (optional tertiary cross-validation)
+# ---------------------------------------------------------------------------
+russian_law_mcp:
+  enabled: true
+  endpoint: "https://russian-law-mcp.fly.dev/mcp"
+  timeout_sec: 5
+
+# ---------------------------------------------------------------------------
+# Cache
+# ---------------------------------------------------------------------------
+cache:
+  # Default cache directory (~ is expanded). Override with --cache-dir.
+  dir: "~/.cache/citation-verifier"
+  ttl_days: 30

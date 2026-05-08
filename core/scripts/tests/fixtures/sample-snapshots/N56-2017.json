@@ -1,0 +1,37 @@
+{
+  "_doc": "Synthetic minimal snapshot for unit tests of citation_verifier. Items are illustrative; refer to publication.pravo.gov.ru for the authoritative text.",
+  "pleenum_n": "56",
+  "year": "2017",
+  "title": "Sample Plenum decision (test fixture)",
+  "verified_on": "2026-05-09",
+  "items": [
+    {
+      "n": 1,
+      "topic": "General provisions: scope of the decision.",
+      "status": "active"
+    },
+    {
+      "n": 2,
+      "topic": "Definitions used throughout the decision.",
+      "status": "active"
+    },
+    {
+      "n": 27,
+      "topic": "Sample item with no known misuses.",
+      "status": "active"
+    },
+    {
+      "n": 42,
+      "topic": "Sample item that has been amended.",
+      "status": "amended"
+    },
+    {
+      "n": 50,
+      "topic": "Sample item flagged with a hypothetical common misuse.",
+      "status": "active",
+      "common_misuses": [
+        "Illustrative pattern: the cite is sometimes applied to an unrelated procedural ground; verify the actual subject before relying on it."
+      ]
+    }
+  ]
+}
