@@ -1,0 +1,152 @@
+{
+  "tool": "legal-risk-assessment",
+  "version": "1.0.0",
+  "assessed_at": "2026-05-09T12:00:00+00:00",
+  "case_id": "sample-credit-2026-0001",
+  "domain": "credit-dispute",
+  "verdict": "proceed-with-mitigation",
+  "total_score": 42,
+  "counts": {
+    "low": 5,
+    "medium": 9,
+    "high": 3,
+    "critical": 0
+  },
+  "categories": {
+    "procedural_risks": [
+      {
+        "id": "limitation",
+        "description": "Limitation period may bar part of the claim",
+        "severity": "medium",
+        "probability": "low",
+        "score": 0.6,
+        "mitigation": "Verify start-date and tolling; preserve a limitation defense."
+      },
+      {
+        "id": "jurisdiction",
+        "description": "Venue contested",
+        "severity": "low",
+        "probability": "low",
+        "score": 0.2,
+        "mitigation": "Confirmed by venue clause."
+      },
+      {
+        "id": "cession-notice",
+        "description": "No notice of cession",
+        "severity": "medium",
+        "probability": "medium",
+        "score": 1.5,
+        "mitigation": "File a motion to obtain it; preserve the cession-validity defense."
+      }
+    ],
+    "financial_risks": [
+      {
+        "id": "filing-fee",
+        "description": "Filing fee within the budget",
+        "severity": "low",
+        "probability": "high",
+        "score": 0.85,
+        "mitigation": "Allocated."
+      },
+      {
+        "id": "representation",
+        "description": "Representation cost",
+        "severity": "medium",
+        "probability": "high",
+        "score": 2.55,
+        "mitigation": "Approve scope with the client."
+      }
+    ],
+    "evidentiary_risks": [
+      {
+        "id": "statement-missing",
+        "description": "Detailed statement not held by the client",
+        "severity": "high",
+        "probability": "high",
+        "score": 5.95,
+        "mitigation": "File a motion at the first hearing."
+      },
+      {
+        "id": "original-contract",
+        "description": "Original contract missing",
+        "severity": "medium",
+        "probability": "medium",
+        "score": 1.5,
+        "mitigation": "Request from the bank; expert review of the copy."
+      },
+      {
+        "id": "income-evidence",
+        "description": "Income evidence partial",
+        "severity": "medium",
+        "probability": "medium",
+        "score": 1.5,
+        "mitigation": "Tax filings, pension fund extracts."
+      },
+      {
+        "id": "witness",
+        "description": "Witness availability low",
+        "severity": "low",
+        "probability": "low",
+        "score": 0.2,
+        "mitigation": "Subpoena if needed."
+      }
+    ],
+    "strategic_risks": {
+      "batna": "No-litigation outcome: account freeze plus collection fee.",
+      "watna": "Full grant plus costs reallocated to the client.",
+      "zopa": "Reduction to statutory penalty plus voiding of unfair fees.",
+      "alternative_procedures": [
+        {
+          "name": "settlement",
+          "probability": 0.3,
+          "expected_value": -200000
+        },
+        {
+          "name": "personal-bankruptcy",
+          "probability": 0.2,
+          "expected_value": "discharge with 5-year restrictions"
+        }
+      ],
+      "self_defeat_warnings": [
+        "Avoid relief-norm with a cap the client overshoots.",
+        "Avoid emphasizing prior credit history that highlights a default pattern."
+      ]
+    },
+    "reputational_risks": [
+      {
+        "id": "pii-leak",
+        "description": "Personal-data leak via hosted LLM",
+        "severity": "high",
+        "probability": "high",
+        "score": 5.95,
+        "mitigation": "Mandatory PII redaction before any LLM call."
+      },
+      {
+        "id": "ai-style-markers",
+        "description": "AI-style markers in the draft",
+        "severity": "medium",
+        "probability": "medium",
+        "score": 1.5,
+        "mitigation": "red-team-verifier before finalization."
+      },
+      {
+        "id": "fabricated-cites",
+        "description": "Fabricated case-numbers (Schwartz pattern)",
+        "severity": "medium",
+        "probability": "low",
+        "score": 0.6,
+        "mitigation": "citation-verifier --strict is mandatory."
+      }
+    ]
+  },
+  "mitigation_plan": [
+    {"due": "D-20", "action": "PII redaction"},
+    {"due": "D-20", "action": "Motion to obtain the statement"},
+    {"due": "D-15", "action": "Income evidence collected"},
+    {"due": "D-10", "action": "Counter-calculation via tabular-credit-analysis"},
+    {"due": "D-10", "action": "Draft objection through draft-legal-document"},
+    {"due": "D-5",  "action": "citation-verifier --strict"}
+  ],
+  "next_skill": "tabular-credit-analysis",
+  "notes": "Synthetic sample. No real client data."
+}

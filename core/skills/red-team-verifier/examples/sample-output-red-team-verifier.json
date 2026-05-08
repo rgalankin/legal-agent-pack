@@ -1,0 +1,72 @@
+{
+  "tool": "red-team-verifier",
+  "version": "1.0.0",
+  "verified_at": "2026-05-09T12:00:00+00:00",
+  "input_path": "drafts/sample-objection.md",
+  "doc_type": "objection",
+  "rigor": "strict",
+  "decision": "BLOCK",
+  "counts": {
+    "CRITICAL": 1,
+    "HIGH": 2,
+    "MEDIUM": 3,
+    "LOW": 1
+  },
+  "techniques": {
+    "1_inversion": [
+      {
+        "argument": "Apply the lower-amount relief track.",
+        "inversion": "The relief track is capped; the actual debt overshoots the cap, so the norm does not apply and citing it concedes the cap as the relevant frame.",
+        "could_help_opponent": true,
+        "severity": "CRITICAL",
+        "fix": "Remove the citation; pivot to the relief track that fits the actual quantum."
+      }
+    ],
+    "2_citation_hardening": [
+      {
+        "citation": "Plenum decision item N",
+        "neighbour_item": "Plenum decision item N+1",
+        "issue": "neighbour-item-supports-opponent",
+        "severity": "HIGH",
+        "fix": "Reframe the quote in terms of the operative item; do not cite the general part for a specific case."
+      }
+    ],
+    "3_burden": [
+      {
+        "section": "facts",
+        "issue": "burden-inverted",
+        "severity": "HIGH",
+        "fix": "Move the proof burden back to the moving party; rephrase the request in active voice."
+      }
+    ],
+    "4_counter_argument": {
+      "top_3": [
+        {"thesis": "international-law line", "answered": "no"},
+        {"thesis": "stability-of-residence line", "answered": "partial"},
+        {"thesis": "age-of-claim line", "answered": "partial"}
+      ]
+    },
+    "5_internal_contradiction": [],
+    "6_strawman": [],
+    "7_self_defeat": [
+      {
+        "self_defeat_type": "acknowledged-limited-overlap",
+        "where": "facts.section.timeline",
+        "consequence": "Opposing counsel can frame the day-count as evidence of weak attachment.",
+        "fix_suggestion": "Reframe around quality of contact rather than day-count.",
+        "severity": "MEDIUM"
+      }
+    ],
+    "8_style_markers": [
+      {"marker": "em-dash", "occurrences": 8, "severity": "MEDIUM"},
+      {"marker": "should-be-noted", "occurrences": 1, "severity": "MEDIUM"},
+      {"marker": "in-light-of-the-foregoing", "occurrences": 1, "severity": "LOW"}
+    ]
+  },
+  "blockers": [
+    {"step": "1_inversion", "id": "relief-track-precondition", "severity": "CRITICAL"}
+  ],
+  "ready_to_finalize": false,
+  "next_action": "fix-and-rerun",
+  "notes": "Synthetic sample. No real client data."
+}
