@@ -2,7 +2,7 @@
 
 # legal-agent-pack
 
-> Universal AI lawyer pack: identity templates, 14 operational skills, 3 DOCX automation scripts, family-law reference profile.
+> Universal AI lawyer pack: identity templates, 14 operational skills, automation scripts (DOCX builders + deterministic legal calculators), family-law reference profile.
 
 **Status:** `0.1.0-draft` (этап I — каркас, см. `ROADMAP__20260501194747.md`).
 **License:** [MIT](LICENSE)
@@ -16,7 +16,10 @@
 
 - **`core/identity/`** — шаблоны `AGENTS.md / CLAUDE.md / SOUL.md / IDENTITY.md / USER.md / HEARTBEAT.md / TOOLS.md / INDEX.md / config.yml` с placeholders.
 - **`core/skills/`** — 14 универсальных операционных скиллов: `draft-legal-document`, `complaint-anti-bouncing`, `gosuslugi-filing-rules`, `attachments-registry-check`, `parallel-channels-status-check`, `appeal-or-cassation-strategy`, `kb-search-first`, `session-closing-and-index-sync`, `analyze-case-status`, `court-hearing-prep`, `payment-deferral-strategy`, `enforcement-defense`, `voice-response`, `find-plan`.
-- **`core/scripts/`** — 3 Python-скрипта автоматизации DOCX (канон-layout: Times New Roman 10pt, поля 30/15/20/20 мм, шапка 8.5 см, тире `-`, no-PDF policy, версионирование `_v1.0 → _v1.1`, автоподсчёт листов).
+- **`core/scripts/`** — Python-скрипты автоматизации:
+  - **DOCX-сборка** (канон-layout: Times New Roman 10pt, поля 30/15/20/20 мм, шапка 8.5 см, тире `-`, no-PDF policy, версионирование `_v1.0 → _v1.1`, автоподсчёт листов): `build_legal_docs.py`, `build_attachments_pack.py`, `patch_docx_inplace.py`.
+  - **Расчёты и парсеры** (deterministic, Decimal-based, no-LLM): `calculate_credit_debt.py` (ст. 319/333/395 ГК РФ), `parse_credit_statement.py` (DOCX/PDF/XLSX/CSV → JSON, совместимый с calculator), `calculate_alimony.py` (ст. 81/83/117 СК РФ с индексацией ПМ субъекта), `pleenum_collector.py` (HTML Постановления Пленума ВС РФ → JSON snapshot).
+  - **Quickstart-руководства** для расчётных скриптов лежат в `examples/`.
 - **`profiles/family/`** — эталонный профиль семейного права РФ.
 - **`profiles/_PROFILE.template/`** — шаблон для создания собственных профилей (арбитраж, налоги, трудовые споры).
 - **`tools/`** — `install.py / validate.py / confidentiality-sweep.py / add-profile.py`.
@@ -50,7 +53,7 @@ claude    # запустить агента
 ## Состав v1.0
 
 ✅ **Включено:**
-- `core/` (identity + 14 skills + 3 scripts)
+- `core/` (identity + 14 skills + DOCX builders + 4 legal-domain calculators/parsers + bundled CBR / Rosstat data snapshots)
 - `profiles/family/` (эталонный профиль семейного права)
 - `profiles/_PROFILE.template/` (шаблон для своих профилей)
 - `tools/` (install / validate / confidentiality-sweep / add-profile)

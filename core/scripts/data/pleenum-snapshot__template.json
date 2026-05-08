@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "pleenum-vs-rf-{N}-{YYYY}",
+  "title": "VS RF Plenum Resolution No. {N} of {DD.MM.YYYY} \"{Full title}\"",
+  "url_official": "https://vsrf.ru/documents/own/{ID}/",
+  "verified_on": "{YYYY-MM-DD when last verified}",
+  "next_review": "{YYYY-MM-DD recommended next review, +3 months}",
+  "domain": ["family", "alimony", "bankruptcy", "credit", "neustoyka", "..."],
+  "version": "1.0.0",
+  "owner": "{lawyer-id-or-shared}",
+  "items": [
+    {
+      "n": "1",
+      "topic": "Brief topic description (<=80 chars)",
+      "text": "Full text of the Plenum item or close paraphrase. Verbatim citation is critical for citation-verifier.",
+      "status": "active",
+      "common_misuses": [
+        "Optional: known misuses of this item.",
+        "E.g.: 'often confused with item 19' or 'do not apply to lease disputes'"
+      ],
+      "applicable_when": "When applicable in procedural practice (context for AI: claim / complaint / motion)",
+      "amended_by": [],
+      "tags": []
+    }
+  ]
+}
