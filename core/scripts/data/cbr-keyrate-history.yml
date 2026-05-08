@@ -1,0 +1,66 @@
+# cbr-keyrate-history.yml — Bank of Russia Key Rate history (embedded snapshot)
+#
+# Purpose: Embedded primary data source for `calculate_credit_debt.py`.
+#   Used as PRIMARY source for deterministic credit debt recalculation
+#   so a PDF appendix attached to a court filing produces byte-identical
+#   results across runs (regardless of network availability).
+#
+# Source: Bank of Russia (cbr.ru), https://www.cbr.ru/hd_base/KeyRate/
+# Attribution: per cbr.ru/about/ Terms of Use clause 5 — attribution required.
+#
+# Last sync with primary source: 2026-05-08
+# Sync method: SOAP API DailyInfo (Bank of Russia public web service).
+# Refresh cadence: weekly (manual or via your own sync script).
+#
+# Record schema:
+#   effective_from — date when the rate became effective (YYYY-MM-DD)
+#   rate           — key rate, % per annum (Decimal-friendly numeric)
+#
+# Records are sorted by `effective_from` descending (newest first).
+# To resolve the rate for date D: take the first record with
+#   effective_from <= D.
+#
+# Disclaimer: This snapshot is provided for educational and reference use.
+#   Always verify rates against the Bank of Russia primary source before
+#   filing in court. Outdated records will produce incorrect calculations.
+
+source: "Bank of Russia (cbr.ru)"
+source_url: "https://www.cbr.ru/hd_base/KeyRate/"
+last_synced: "2026-05-08"
+sync_method: "SOAP API DailyInfo"
+
+key_rate_history:
+  - effective_from: "2026-04-27"
+    rate: 14.50
+  - effective_from: "2026-03-23"
+    rate: 15.00
+  - effective_from: "2026-02-16"
+    rate: 15.50
+  - effective_from: "2025-12-22"
+    rate: 16.00
+  - effective_from: "2025-10-27"
+    rate: 16.50
+  - effective_from: "2025-09-15"
+    rate: 17.00
+  - effective_from: "2025-07-28"
+    rate: 18.00
+  - effective_from: "2025-06-09"
+    rate: 20.00
+  - effective_from: "2024-10-28"
+    rate: 21.00
+  - effective_from: "2024-09-16"
+    rate: 19.00
+  - effective_from: "2024-07-29"
+    rate: 18.00
+  - effective_from: "2023-12-18"
+    rate: 16.00
+  - effective_from: "2023-10-30"
+    rate: 15.00
+  - effective_from: "2023-09-18"
+    rate: 13.00
+  - effective_from: "2023-08-15"
+    rate: 12.00
+  - effective_from: "2023-07-24"
+    rate: 8.50
+  - effective_from: "2023-05-10"
+    rate: 7.50
