@@ -2,7 +2,7 @@
 
 # legal-agent-pack
 
-> Universal AI lawyer pack: identity templates, 14 operational skills, 3 DOCX automation scripts, family-law reference profile.
+> Universal AI lawyer pack: identity templates, 18 operational skills, 3 DOCX automation scripts, family-law reference profile.
 
 **Status:** `0.1.0-draft` (этап I — каркас, см. `ROADMAP__20260501194747.md`).
 **License:** [MIT](LICENSE)
@@ -15,7 +15,7 @@
 `legal-agent-pack` — установочный пакет для развёртывания персонального AI-агента-юриста. Содержит:
 
 - **`core/identity/`** — шаблоны `AGENTS.md / CLAUDE.md / SOUL.md / IDENTITY.md / USER.md / HEARTBEAT.md / TOOLS.md / INDEX.md / config.yml` с placeholders.
-- **`core/skills/`** — 15 универсальных операционных скиллов: `draft-legal-document`, `complaint-anti-bouncing`, `gosuslugi-filing-rules`, `attachments-registry-check`, `parallel-channels-status-check`, `appeal-or-cassation-strategy`, `kb-search-first`, `session-closing-and-index-sync`, `analyze-case-status`, `court-hearing-prep`, `payment-deferral-strategy`, `enforcement-defense`, `voice-response`, `find-plan`, `citation-verifier`.
+- **`core/skills/`** — 18 универсальных операционных скиллов: `draft-legal-document`, `complaint-anti-bouncing`, `gosuslugi-filing-rules`, `attachments-registry-check`, `parallel-channels-status-check`, `appeal-or-cassation-strategy`, `kb-search-first`, `session-closing-and-index-sync`, `analyze-case-status`, `court-hearing-prep`, `payment-deferral-strategy`, `enforcement-defense`, `voice-response`, `find-plan`, `citation-verifier`, `tabular-credit-analysis`, `legal-risk-assessment`, `red-team-verifier`.
 - **`core/scripts/`** — 3 Python-скрипта автоматизации DOCX (канон-layout: Times New Roman 10pt, поля 30/15/20/20 мм, шапка 8.5 см, тире `-`, no-PDF policy, версионирование `_v1.0 → _v1.1`, автоподсчёт листов).
 - **`profiles/family/`** — эталонный профиль семейного права РФ.
 - **`profiles/_PROFILE.template/`** — шаблон для создания собственных профилей (арбитраж, налоги, трудовые споры).
@@ -50,7 +50,7 @@ claude    # запустить агента
 ## Состав v1.0
 
 ✅ **Включено:**
-- `core/` (identity + 14 skills + 3 scripts)
+- `core/` (identity + 18 skills + 3 scripts)
 - `profiles/family/` (эталонный профиль семейного права)
 - `profiles/_PROFILE.template/` (шаблон для своих профилей)
 - `tools/` (install / validate / confidentiality-sweep / add-profile)

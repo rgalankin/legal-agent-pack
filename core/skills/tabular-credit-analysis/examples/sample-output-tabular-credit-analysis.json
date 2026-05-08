@@ -1,0 +1,109 @@
+{
+  "tool": "tabular-credit-analysis",
+  "version": "1.0.0",
+  "analyzed_at": "2026-05-09T12:00:00+00:00",
+  "case_id": "sample-credit-2026-0001",
+  "domain": "credit-dispute",
+  "as_of_date": "2026-05-25",
+  "input_paths": {
+    "contract": "drafts/contract.pdf",
+    "statement_raw": "drafts/statement.pdf",
+    "statement_parsed": "drafts/parsed_statement.json",
+    "snapshots_dir": "./snapshots"
+  },
+  "contract_parameters": {
+    "subject": "consumer-credit-cash-loan",
+    "principal": 1500000,
+    "term_months": 60,
+    "rate_pct": 14.5,
+    "apr_pct": 16.83,
+    "penalty_rate_per_day_pct": 0.1,
+    "priority_clause": "non-statutory",
+    "commission_pct": 2.5,
+    "security": "guarantor"
+  },
+  "creditor_claim": {
+    "principal": 875432,
+    "interest": 234567,
+    "penalty": 312890,
+    "total": 1422889,
+    "currency": "RUB"
+  },
+  "counter_calculation": {
+    "method": "key-rate-segmented",
+    "segments": [
+      {
+        "from": "2024-06-01",
+        "to": "2024-07-28",
+        "days": 57,
+        "key_rate_pct": 16.0,
+        "amount": 21859
+      },
+      {
+        "from": "2024-07-29",
+        "to": "2024-09-15",
+        "days": 48,
+        "key_rate_pct": 18.0,
+        "amount": 20770
+      },
+      {
+        "from": "2024-09-16",
+        "to": "2025-04-30",
+        "days": 227,
+        "key_rate_pct": 19.0,
+        "amount": 35605
+      }
+    ],
+    "total_statutory_penalty": 78234,
+    "creditor_penalty": 312890,
+    "delta": 234656,
+    "ratio": 4.0
+  },
+  "reduction_grounds": [
+    {
+      "ground": "penalty-exceeds-statutory-by-multiple",
+      "multiplier": 4.0,
+      "severity": "strong",
+      "remedy": "request-reduction-to-statutory"
+    },
+    {
+      "ground": "penalty-exceeds-50pct-of-principal",
+      "ratio": 0.36,
+      "severity": "moderate",
+      "remedy": "supplementary-argument"
+    }
+  ],
+  "order_of_repayment_violations": [
+    {
+      "section": "5.3",
+      "issue": "fees-allocated-before-interest-and-principal",
+      "remedy": "request-void-clause"
+    }
+  ],
+  "unfair_clause_findings": [
+    {
+      "section": "3.2",
+      "clause": "monthly-account-fee-2.5pct",
+      "problem": "service-fee-not-tied-to-actual-service",
+      "remedy": "request-restitution"
+    },
+    {
+      "section": "9.1",
+      "clause": "imposed-insurance-bundle",
+      "problem": "voluntariness-not-evidenced",
+      "remedy": "request-restitution-of-premium"
+    }
+  ],
+  "verified_citations": {
+    "total": 12,
+    "OK_VERIFIED": 12,
+    "CHECK": 0,
+    "OUTDATED_REDACTION": 0,
+    "DO_NOT_USE": 0,
+    "UNRELATED": 0
+  },
+  "ready_to_finalize": true,
+  "blockers": [],
+  "next_skill": "draft-legal-document",
+  "notes": "Synthetic sample. No real client data."
+}
