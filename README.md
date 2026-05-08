@@ -18,6 +18,7 @@
 - **`core/skills/`** — 14 универсальных операционных скиллов: `draft-legal-document`, `complaint-anti-bouncing`, `gosuslugi-filing-rules`, `attachments-registry-check`, `parallel-channels-status-check`, `appeal-or-cassation-strategy`, `kb-search-first`, `session-closing-and-index-sync`, `analyze-case-status`, `court-hearing-prep`, `payment-deferral-strategy`, `enforcement-defense`, `voice-response`, `find-plan`.
 - **`core/scripts/`** — 3 Python-скрипта автоматизации DOCX (канон-layout: Times New Roman 10pt, поля 30/15/20/20 мм, шапка 8.5 см, тире `-`, no-PDF policy, версионирование `_v1.0 → _v1.1`, автоподсчёт листов).
 - **`profiles/family/`** — эталонный профиль семейного права РФ.
+- **`profiles/bankruptcy/`** — generic-профиль банкротства физлиц РФ (ФЗ-127 глава X, АПК, MFC-track).
 - **`profiles/_PROFILE.template/`** — шаблон для создания собственных профилей (арбитраж, налоги, трудовые споры).
 - **`tools/`** — `install.py / validate.py / confidentiality-sweep.py / add-profile.py`.
 
@@ -52,11 +53,13 @@ claude    # запустить агента
 ✅ **Включено:**
 - `core/` (identity + 14 skills + 3 scripts)
 - `profiles/family/` (эталонный профиль семейного права)
+- `profiles/bankruptcy/` (generic-профиль банкротства физлиц РФ)
 - `profiles/_PROFILE.template/` (шаблон для своих профилей)
 - `tools/` (install / validate / confidentiality-sweep / add-profile)
 - `docs/` (8 документов)
 
 ❌ **НЕ включено:**
+
 - Профиль `arbitration/` (создаётся коллегой через `add-profile.py`)
 - Профили `tax/`, `labor/`, `general-civil/`
 - Конкретные дела/документы клиентов авторов (всё за пределами `core/` и `profiles/family/` исключено confidentiality-sweep)

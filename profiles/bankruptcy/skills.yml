@@ -1,0 +1,204 @@
+# skills.yml — recommended skill roster for the bankruptcy profile
+# Profile: bankruptcy (personal bankruptcy law, RF)
+# Status: shipped v1.0 (universal skills) + planned v1.2 (bankruptcy-specific)
+#
+# Conventions:
+#   - skills under `core_universal:` live in <pack-root>/core/skills/<name>/SKILL__*.md and ship now
+#   - skills under `domain_specific:` are bankruptcy-only and are planned for v1.2
+#     (the domain-skills/ folder ships empty in v1.0 — see PROFILE.md §8)
+#   - status values: shipped | planned-v1.2 | deferred
+#
+# This file is authoritative for the bankruptcy profile's recommended roster.
+# It does NOT override the universal manifest at <pack-root>/manifest.json — both files
+# must stay consistent (manifest.json lists what physically ships; this file lists
+# what we recommend to engage for the bankruptcy domain).
+
+profile: bankruptcy
+profile_version: 1.0.0
+updated: 2026-05-09
+
+# -----------------------------------------------------------------------------
+# 1. Universal core skills (already ship in core/skills/)
+# -----------------------------------------------------------------------------
+# These six are the most load-bearing for bankruptcy work. The full 14-skill
+# roster from core/skills/ remains available — the profile does not exclude any.
+core_universal:
+  - name: draft-legal-document
+    status: shipped
+    relevance: critical
+    notes: >
+      Petitions (debtor / creditor), claim register inclusion, transaction
+      challenges (ст. 61.x ФЗ-127), complaints against the financial manager
+      (ст. 60 ФЗ-127). Parameterized via {{PRIMARY_CODE}}=АПК.
+
+  - name: citation-verifier
+    status: shipped
+    relevance: critical
+    notes: >
+      Mandatory before any filing — bankruptcy norms shift frequently
+      (FZ-127 amendments in 2020 / 2022 / 2024 reshaped MFC track,
+      mortgaged-dwelling realization, alimony hierarchy). KILLCRITIC must
+      WebFetch consultant.ru / pravo.gov.ru on every citation.
+
+  - name: legal-risk-assessment
+    status: shipped
+    relevance: critical
+    notes: >
+      Risk profiling at intake: refusal-of-discharge grounds (ст. 213.28),
+      subsidiary-liability exposure (chapter III.2), three-year transaction
+      audit (chapter III.1), single-dwelling carve-outs.
+
+  - name: red-team-verifier
+    status: shipped
+    relevance: high
+    notes: >
+      Red-team review before filing: «what would the financial manager /
+      the secured creditor / the FNS argue against this petition?»
+      Especially important when challenging creditor claims or defending
+      transactions.
+
+  - name: attachments-registry-check
+    status: shipped
+    relevance: high
+    notes: >
+      Bankruptcy-specific exhibits matrix: list of creditors (form approved
+      by Минэкономразвития), inventory of property, three-year transaction
+      history, bank statements ≥ 3 years, salary slips, family composition
+      certificate. Stage admissibility per АПК (ст. 268, 286).
+
+  - name: gosuslugi-filing-rules
+    status: shipped
+    relevance: medium
+    notes: >
+      EPGU category for the MFC out-of-court bankruptcy track; complaint
+      filings against the financial manager via Rosreestr / SRO portals.
+
+# -----------------------------------------------------------------------------
+# 2. Bankruptcy-specific skills (planned for v1.2 — NOT shipped in v1.0)
+# -----------------------------------------------------------------------------
+# Adopters can implement these following the domain-skills template:
+#   profiles/_PROFILE.template/domain-skills/_README.template__20260501203100-03.md
+# Each planned skill carries enough metadata for an implementer to scaffold it.
+domain_specific:
+  - name: bankruptcy-filing
+    status: planned-v1.2
+    folder: domain-skills/bankruptcy-filing/
+    trigger: >
+      «Подготовить заявление о банкротстве» / «Filed bankruptcy petition»
+      / debtor self-petition mandatory under ст. 213.4 ч. 1 ФЗ-127
+      (debt ≥ 500 000 RUB, ≥ 90 days overdue).
+    purpose: >
+      End-to-end petition flow: pre-checks (debt sum, overdue period,
+      excess of debt over assets), choice of procedure (restructuring vs
+      realization vs MFC), SRO selection, deposit of financial manager's
+      remuneration, filing through my.arbitr.ru with UKEP, mandatory
+      Fedresurs publication.
+    primary_norms:
+      - ст. 213.4 ФЗ-127 (debtor's petition)
+      - ст. 213.5 ФЗ-127 (creditor's petition)
+      - ст. 213.6 ФЗ-127 (consideration of the petition)
+      - ст. 213.9 ФЗ-127 (financial manager)
+    depends_on_core: [draft-legal-document, citation-verifier, attachments-registry-check]
+
+  - name: client-intake-bankruptcy
+    status: planned-v1.2
+    folder: domain-skills/client-intake-bankruptcy/
+    trigger: >
+      First-contact intake interview with a prospective bankruptcy client.
+    purpose: >
+      Structured intake covering: total debt (with itemization by creditor),
+      property inventory (real estate, vehicles, accounts, securities),
+      three-year transaction audit (sales, gifts, transfers to relatives),
+      family composition and joint-property exposure, prior IP status and
+      subsidiary-liability triggers, refusal-of-discharge red flags.
+      Outputs a risk-tiered recommendation: MFC / restructuring /
+      realization / not-recommended.
+    primary_norms:
+      - ст. 213.4 ч. 1 ФЗ-127 (mandatory-petition threshold)
+      - ст. 213.28 ч. 4-6 ФЗ-127 (discharge refusal grounds)
+      - chapter III.1 ФЗ-127 (transaction challenge window)
+      - ст. 446 ГПК + ст. 213.25 ч. 3 ФЗ-127 (single-dwelling)
+    depends_on_core: [legal-risk-assessment, kb-search-first]
+
+  - name: creditor-negotiation
+    status: planned-v1.2
+    folder: domain-skills/creditor-negotiation/
+    trigger: >
+      Pre-bankruptcy settlement attempt; objection to a creditor's claim
+      in the РТК; mid-procedure settlement.
+    purpose: >
+      Negotiation playbook: pre-bankruptcy debt restructuring with banks
+      and MFOs, validity checks on the loan agreement (FZ-353 caps,
+      forfeitures), objections to inclusion in the РТК (ст. 71, 100
+      ФЗ-127), settlement agreement during procedure (ст. 213.31 ФЗ-127).
+    primary_norms:
+      - ФЗ-353 (consumer credit caps)
+      - ст. 71, 100 ФЗ-127 (claim register inclusion)
+      - ст. 213.31 ФЗ-127 (settlement in citizen bankruptcy)
+    depends_on_core: [draft-legal-document, citation-verifier]
+
+  - name: case-monitoring-bankruptcy
+    status: planned-v1.2
+    folder: domain-skills/case-monitoring-bankruptcy/
+    trigger: >
+      Active bankruptcy procedure requiring parallel-channel tracking.
+    purpose: >
+      Dual-track monitoring: KAD Arbitr (case movement, hearings, rulings)
+      + Fedresurs (mandatory publications: procedure introduction,
+      register closure, sales, completion). Alert rules for missed
+      deadlines (creditor-claim filing window — 2 months from publication,
+      ст. 213.7 ч. 4 ФЗ-127), upcoming hearings, and financial manager
+      reports.
+    primary_norms:
+      - ст. 213.7 ФЗ-127 (publication and notification)
+      - ст. 213.27 ФЗ-127 (financial manager's reports)
+    depends_on_core: [analyze-case-status, parallel-channels-status-check]
+
+  - name: tabular-credit-analysis
+    status: planned-v1.2
+    folder: domain-skills/tabular-credit-analysis/
+    trigger: >
+      Itemized credit / loan dispute — recalculation of interest, fees,
+      penalties under FZ-353; analysis of «full cost of credit» (ПСК).
+    purpose: >
+      Tabular reconstruction of payment history, interest accrual, and
+      penalty stack; identification of contractual provisions void under
+      FZ-353 / ст. 16 ЗоЗПП; output of a recalculated debt position to
+      use in objections to the РТК or in pre-bankruptcy settlement.
+    primary_norms:
+      - ФЗ-353 (consumer credit)
+      - ст. 16 Закона «О защите прав потребителей»
+      - ст. 319, 333 ГК РФ (order of payment, reduction of penalty)
+    depends_on_core: [draft-legal-document, legal-risk-assessment]
+
+  - name: post-bankruptcy-rehab
+    status: planned-v1.2
+    folder: domain-skills/post-bankruptcy-rehab/
+    trigger: >
+      Procedure completed; client moves to credit-history rehabilitation.
+    purpose: >
+      Five-year disclosure window (ст. 213.30 ФЗ-127): how to lawfully
+      apply for credit, manage credit-history records (ФЗ-218),
+      restore basic financial-services access, prepare for the post-5-year
+      reset. Includes a calendar of restrictions (5y / 10y for credit
+      institutions / 3y for management of LE).
+    primary_norms:
+      - ст. 213.30 ФЗ-127 (post-bankruptcy restrictions)
+      - ФЗ-218 «О кредитных историях»
+      - ст. 217 п. 62 НК РФ (tax exemption for discharged debt)
+    depends_on_core: [draft-legal-document, find-plan]
+
+# -----------------------------------------------------------------------------
+# 3. Universal core skills NOT highlighted above but still recommended
+# -----------------------------------------------------------------------------
+# These remain available from core/skills/ and are used opportunistically:
+#   - complaint-anti-bouncing (when escalating complaints against the FM via SRO → Rosreestr → court)
+#   - enforcement-defense (initial FSSP-side defense before the bankruptcy stays it)
+#   - kb-search-first (always-on knowledge base lookup)
+#   - session-closing-and-index-sync (always-on workspace hygiene)
+#   - voice-response (always-on voice / chat normalization)
+#   - find-plan (planning the next-step protocol)
+#   - parallel-channels-status-check (alongside case-monitoring)
+#   - court-hearing-prep (before AS hearings)
+#   - payment-deferral-strategy (restructuring plan as a deferral mechanism)
+#   - appeal-or-cassation-strategy (АПК appeal / cassation in bankruptcy)

@@ -47,7 +47,8 @@
     },
     "profiles": {
       "shipped": [
-        "family"
+        "family",
+        "bankruptcy"
       ],
       "templates": [
         "_PROFILE.template"
@@ -88,6 +89,18 @@
           "status": "stub",
           "files": [
             "PROFILE.md"
+          ]
+        },
+        "bankruptcy": {
+          "purpose": "Generic profile for personal bankruptcy law (RF). Covers court-led bankruptcy of individuals (FZ-127 chapter X), out-of-court track via MFC, transaction challenges, defense from creditor claims, post-bankruptcy rehabilitation. Universal core skills + 6 planned bankruptcy-specific skills (status: planned-v1.2).",
+          "status": "shipped",
+          "files": [
+            "PROFILE__20260509120000-01.md",
+            "README.md",
+            "statutes-registry__20260509120100-01.md",
+            "skills.yml",
+            "domain-skills/.gitkeep",
+            "examples/sample-bankruptcy-flow.md"
           ]
         }
       }
@@ -133,6 +146,7 @@
     "scope_v1": [
       "core",
       "profiles/family",
+      "profiles/bankruptcy",
       "profiles/_PROFILE.template"
     ],
     "out_of_scope_v1": [
