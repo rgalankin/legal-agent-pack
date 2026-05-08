@@ -1,0 +1,4 @@
+# This folder is intentionally empty in v1.0.
+# Bankruptcy-specific skills are planned for v1.2 — see ../skills.yml for the roster.
+# To implement a skill here, follow:
+#   profiles/_PROFILE.template/domain-skills/_README.template__20260501203100-03.md
