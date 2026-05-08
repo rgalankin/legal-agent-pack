@@ -20,6 +20,7 @@
 - **`profiles/family/`** — эталонный профиль семейного права РФ.
 - **`profiles/_PROFILE.template/`** — шаблон для создания собственных профилей (арбитраж, налоги, трудовые споры).
 - **`tools/`** — `install.py / validate.py / confidentiality-sweep.py / add-profile.py`.
+- **`integrations/`** — опциональные интеграции с внешними сервисами (MCP Russian-Law, MCP DaData, Pleenum Snapshots).
 
 ## Для кого
 
@@ -46,15 +47,18 @@ claude    # запустить агента
 - **`docs/killcritic-protocol.md`** — аудит правовых ссылок через WebFetch (Этап VII).
 - **`docs/kb-first-policy.md`** — принцип «искать до спроса клиента» (Этап VII).
 - **`docs/extending-pack__20260501203100-04.md`** — как создать собственный профиль (Этап VII).
+- **`integrations/README.md`** — обзор опциональных интеграций (MCP Russian-Law, MCP DaData, Pleenum Snapshots).
 
 ## Состав v1.0
 
 ✅ **Включено:**
+
 - `core/` (identity + 14 skills + 3 scripts)
 - `profiles/family/` (эталонный профиль семейного права)
 - `profiles/_PROFILE.template/` (шаблон для своих профилей)
 - `tools/` (install / validate / confidentiality-sweep / add-profile)
 - `docs/` (8 документов)
+- `integrations/` (MCP Russian-Law, MCP DaData, Pleenum Snapshots template)
 
 ❌ **НЕ включено:**
 - Профиль `arbitration/` (создаётся коллегой через `add-profile.py`)

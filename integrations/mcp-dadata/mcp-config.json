@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dadata": {
+      "command": "npx",
+      "args": ["-y", "@metarebalance/dadata-mcp"],
+      "env": {
+        "DADATA_API_KEY": "${DADATA_API_KEY}",
+        "DADATA_SECRET_KEY": "${DADATA_SECRET_KEY}"
+      }
+    }
+  }
+}

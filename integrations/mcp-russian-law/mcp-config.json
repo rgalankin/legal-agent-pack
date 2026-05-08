@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "russian-law": {
+      "type": "http",
+      "url": "https://russian-law-mcp.fly.dev/mcp"
+    }
+  }
+}

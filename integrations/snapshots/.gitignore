@@ -1,0 +1,10 @@
+# User-managed Pleenum snapshots are not committed to the public pack.
+# They may contain attorney work-product and reveal practice areas.
+
+# Default-deny all snapshot files...
+*.local.json
+N*.json
+
+# ...except the public template and any sample files we explicitly ship.
+!_template-pleenum.json
+!sample-*.json
