@@ -1,0 +1,86 @@
+{
+  "tool": "citation-verifier",
+  "version": "1.0.0",
+  "verified_at": "2026-05-09T12:00:00+00:00",
+  "input_path": "drafts/sample-complaint.md",
+  "snapshots_dir": "./snapshots",
+  "mcp_enabled": false,
+  "total_citations": 5,
+  "by_status": {
+    "OK_VERIFIED": 2,
+    "CHECK": 1,
+    "OUTDATED_REDACTION": 1,
+    "DO_NOT_USE": 1,
+    "UNRELATED": 0
+  },
+  "citations": [
+    {
+      "ref": "ст. 333 ГК РФ",
+      "type": "article",
+      "document": "ГК",
+      "number": "333",
+      "part": null,
+      "position": 184,
+      "status": "OK_VERIFIED",
+      "source": "snapshot:GK-part1",
+      "details": "Active redaction; clause on reduction of penalty.",
+      "common_misuses": []
+    },
+    {
+      "ref": "ст. 88 ГПК РФ ч. 1",
+      "type": "article",
+      "document": "ГПК",
+      "number": "88",
+      "part": "1",
+      "position": 412,
+      "status": "OK_VERIFIED",
+      "source": "pravo_gov_ru",
+      "details": "Active redaction; court costs composition.",
+      "common_misuses": []
+    },
+    {
+      "ref": "ст. 380.1 ГПК РФ",
+      "type": "article",
+      "document": "ГПК",
+      "number": "380.1",
+      "part": null,
+      "position": 624,
+      "status": "OUTDATED_REDACTION",
+      "source": "config:defaults",
+      "details": "Lost legal force during the cassation reform; use ст. 379.5 / ст. 379.7 ГПК РФ.",
+      "common_misuses": []
+    },
+    {
+      "ref": "п. 999 Постановления Пленума ВС РФ № 56",
+      "type": "plenum",
+      "document": "N56-2017",
+      "number": "999",
+      "part": null,
+      "position": 802,
+      "status": "DO_NOT_USE",
+      "source": "snapshot:N56-2017",
+      "details": "Plenum N56 has fewer items; the cite is fabricated or a typo.",
+      "common_misuses": []
+    },
+    {
+      "ref": "п. 50 Постановления Пленума ВС РФ № 56",
+      "type": "plenum",
+      "document": "N56-2017",
+      "number": "50",
+      "part": null,
+      "position": 988,
+      "status": "CHECK",
+      "source": "snapshot:N56-2017",
+      "details": "Item exists; item is frequently mis-cited as a procedural ground rather than a substantive one.",
+      "common_misuses": [
+        "cited as procedural ground in cassation drafts"
+      ]
+    }
+  ],
+  "killcritic_pass2_findings": [],
+  "ready_to_finalize": false,
+  "blockers": [
+    "1 OUTDATED_REDACTION",
+    "1 DO_NOT_USE"
+  ]
+}
